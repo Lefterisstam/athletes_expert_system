@@ -59,5 +59,5 @@ def predict_and_recommend_all(threshold=0.6):
 
 if __name__ == "__main__":
     import json
-    all_res = predict_and_recommend_all(threshold=0.6)
+    all_res = predict_and_recommend_all(threshold=0.50)
     print(json.dumps(all_res, indent=2, ensure_ascii=False))

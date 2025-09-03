@@ -43,15 +43,15 @@ CREATE TABLE IF NOT EXISTS feedback (
 """)
 
 # Δημιουργούμε ένα δείγμα από δεδομένα και στη συνέχεια τα εισάγουμε στον πίνακα athletes
-for i in range(200):
+for i in range(600):
     name = fake.first_name()
     age = random.randint(18, 40)
     gender = random.choice(["M", "F"])
     weight_kg = random.randint(55, 100)
-    height_cm = random.randint(160, 195)
+    height_cm = random.randint(155, 195)
     experience_years = random.randint(0, 15)
-    weekly_hours = random.randint(2, 10)
-    max_squat_kg = int(weight_kg * random.uniform(1.0, 2.0))
+    weekly_hours = random.randint(2, 12)
+    max_squat_kg = int(weight_kg * random.uniform(1.0, 2.2))
     max_bench_kg = int(weight_kg * random.uniform(0.5, 1.5))
     injury_history = random.choice([0, 1])
 

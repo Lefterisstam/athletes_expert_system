@@ -47,15 +47,15 @@ def train_model(df):
     # Εφαρμόζεται το ίδιο και για το test
     X_test_s = scaler.transform(X_test)
 
-    # Εκπαίδευση με Logistic Regression για να βρει τις σχέσεις μεταξύ χαρακτηριστικών και ετικέτας στο train. Δυαδική ταξινόμηση με απόφαση 0(<0.5) ή 1(=>0.5)
+    # Εκπαίδευση με Logistic Regression για να βρει τις σχέσεις μεταξύ χαρακτηριστικών και ετικέτας στο train
     model = LogisticRegression(max_iter=1000)
     model.fit(X_train_s, y_train)
     
     
     # Βρίσκει την πιθανότητα και κρατάμε μόνο τη στήλη 1 που περιέχει την πιθανότητα να είναι έτοιμος ένας αθλητής
     probs = model.predict_proba(X_test_s)[:,1]
-    # Προβλέπει 0 ή 1 για κάθε test παράδειγμα με threshold = 0.6 έτσι ώστε να μειωθούν οι θετικά λανθασμένες προβλέψεις
-    preds = (probs >= 0.6).astype(int)
+    # Προβλέπει 0 ή 1 για κάθε test παράδειγμα με threshold = 0.5 έτσι ώστε να μειωθούν οι θετικά λανθασμένες προβλέψεις
+    preds = (probs >= 0.50).astype(int)
     # Εκτυπώνουμε μέτρα απόδοσης του μοντέλου μας
     print(classification_report(y_test, preds))
     print("ROC AUC:", roc_auc_score(y_test, probs))
